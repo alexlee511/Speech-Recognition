@@ -1,0 +1,34 @@
+# Project: ASR2022
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = src_codes/cal_feature.o src_codes/main.o src_codes/sbrecord.o
+LINKOBJ  = src_codes/cal_feature.o src_codes/main.o src_codes/sbrecord.o
+LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -lwinmm
+INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = ASR2022.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+src_codes/cal_feature.o: src_codes/cal_feature.cpp
+	$(CPP) -c src_codes/cal_feature.cpp -o src_codes/cal_feature.o $(CXXFLAGS)
+
+src_codes/main.o: src_codes/main.cpp
+	$(CPP) -c src_codes/main.cpp -o src_codes/main.o $(CXXFLAGS)
+
+src_codes/sbrecord.o: src_codes/sbrecord.cpp
+	$(CPP) -c src_codes/sbrecord.cpp -o src_codes/sbrecord.o $(CXXFLAGS)

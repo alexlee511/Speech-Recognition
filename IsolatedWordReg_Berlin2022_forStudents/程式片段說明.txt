@@ -1,0 +1,57 @@
+        
+    
+    struct Model_struct{
+                    char   Name[20];
+	            short  State;
+                    short  Phone_ID;
+		    float  Mean[Num_State][Max_Mix][Vec_Size];
+                    float  Var[Num_State][Max_Mix][Vec_Size];
+                    float  Trans[Num_State][Num_State];
+                    float  GConst[Num_State][Max_Mix];
+                    float  Mix_Weight[Num_State][Max_Mix];
+                    short  Mix[Num_State];
+
+                    } ;
+    struct Model_struct *Model; //HMM model的 struct                    
+////////////////////////////////   
+    Allocate_Model_Memory((int)160); //Allocate HMM Model Memory,初設最多有 160 HMM  
+    Set_Const();//for feature extraction
+
+////////讀入 HMM models/////////
+    sprintf(ModelPath,"%s\\HMM_model",Directory);
+    Load_HMM_FILES(ModelPath);
+    printf("Model[total=%3d] Loading OK...\n",Total_HMM);
+
+/////////讀入 wave 檔 //////////
+    sprintf(buf,"%s\\berlin1.pcm",Directory);
+    if ((WAVSRC = fopen(buf,"rb"))==NULL)
+       {
+             printf("Open WaveFile: %s Error!!\n",buf);
+             getchar();
+             exit(1);
+       }
+    filesize=filelength(fileno(WAVSRC));
+    speechdata=(short *)data;
+    fread(data,filesize,1,WAVSRC);
+    fclose(WAVSRC);	
+    Front_End=0;
+    Back_End=filesize/2; //因為每一個 sample為2 bytes
+	
+////////////////////////////////
+    Total_Frame=Feature(); //Caculate feature vector 
+                          //feature vector存在  Cep_Data1[j][i] 
+                          //j是time index, i 是 vector dimension index
+    printf("Total Frame Num (Total feature vector Num)=%d\n",Total_Frame);
+/////////////////////////////////
+
+    for (i=0;i<Total_Frame;i+=1) //Caculate model state observation in advance
+          for (int j=0;j<Total_HMM;j++)
+               for (k=1;k<Model[j].State-1;k++)
+                   Get_Fil_B(i,j,k);
+    printf("State Observation Calculation OK\n"); 
+//結果以log(prob) （取log）形式存在存在  B_O[Max_Frame_Num][160][Num_State]; 
+/////////////////////////////////
+
+
+    ....... 人名(詞彙)辨識程式片段 ......... 
+    
